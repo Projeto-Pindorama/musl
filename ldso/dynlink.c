@@ -1492,9 +1492,6 @@ void __libc_exit_fini()
 			fpaddr(p, dyn[DT_FINI])();
 #endif
 	}
-#ifdef MI_LIBC_BUILD
-	__malloc_tls_teardown(self);
-#endif
 }
 
 void __ldso_atfork(int who)
