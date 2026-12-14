@@ -1831,7 +1831,7 @@ void __dls3(size_t *sp, size_t *auxv)
 
 #ifdef MI_LIBC_BUILD
 	/* Here we can initialize the allocator */
-	__malloc_init(__pthread_self());
+	__malloc_init();
 #endif
 
 	/* If the main program was already loaded by the kernel,
