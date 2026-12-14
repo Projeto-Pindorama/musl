@@ -2038,12 +2038,15 @@ void __dls3(size_t *sp, size_t *auxv)
 	 * since the TLS images might have contained relocated addresses. */
 	if (initial_tls != builtin_tls) {
 #ifdef MI_LIBC_BUILD
-		void *mtls = __pthread_self()->malloc_tls;
+		void *otls = __pthread_self();
 		pthread_t ns = __copy_tls(initial_tls);
 		if (__init_tp(ns) < 0) {
 			a_crash();
 		}
-		ns->malloc_tls = mtls;
+		ns->tsd = otls->tsd;
+		ns->tsd_used = otls->tsd_used;
+		for (i = 0; i < 3; i++)
+			ns->malloc_tls[i] = otls->malloc_tls[i];
 #else
 		if (__init_tp(__copy_tls(initial_tls)) < 0) {
 			a_crash();
