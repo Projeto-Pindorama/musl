@@ -90,6 +90,7 @@ TO_BE_REMOVED = $(addprefix $(srcdir)/src/string/, strdup.c strndup.c) \
 BASE_SRCS := $(filter-out $(TO_BE_REMOVED), $(BASE_SRCS))
 ifeq (mimalloc,$(MALLOC_DIR))
 CPPFLAGS += -DMI_LIBC_BUILD
+MI_DIR ?= $(addprefix $(srcdir)/, src/malloc/$(MALLOC_DIR))
 # taks note: apparently we're ignoring completely
 # mimalloc's build system and building it "by hand"?
 # Instead of configuring with CMake, the configuration
