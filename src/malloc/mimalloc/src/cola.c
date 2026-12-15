@@ -12,12 +12,6 @@
 #include "dynlink.h"
 #include "pthread_impl.h"
 
-void * const __malloc_tls_default = (void *)&_mi_theap_empty;
-
-void __malloc_init(void) {
-	_mi_auto_process_init();
-}
-
 /*
  * Configuration for mimalloc, since we're
  * steam-rolling over its build system.
@@ -35,6 +29,10 @@ void __malloc_init(void) {
 
 /* Pull mimalloc's own source. */
 #include "static.c"
+
+void __malloc_init(void) {
+	_mi_auto_process_init();
+}
 
 /* we have no way to implement this AFAICT */
 void __malloc_donate(char *a, char *b) { (void)a; (void)b; }
