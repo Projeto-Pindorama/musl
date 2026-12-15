@@ -10,7 +10,7 @@
 static void dummy(void) {}
 weak_alias(dummy, _init);
 #ifdef MI_LIBC_BUILD
-weak_alias(dummy, _malloc_init);
+weak_alias(dummy, __malloc_init);
 #endif
 
 extern weak hidden void (*const __init_array_start)(void), (*const __init_array_end)(void);
