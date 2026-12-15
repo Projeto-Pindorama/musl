@@ -156,7 +156,7 @@ static void static_init_tls(size_t *aux)
 
 #ifdef MI_LIBC_BUILD
 	/* Initialize malloc. */
-	__malloc_init(self);
+	__malloc_init();
 #endif
 }
 
