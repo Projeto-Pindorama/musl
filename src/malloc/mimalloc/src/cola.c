@@ -34,7 +34,7 @@ void __malloc_init(void) {
 #define MI_ENV_PREFIX               "MUSL"  /* read options as MUSL_MIMALLOC_<option> */
 
 /* Pull mimalloc's own source. */
-#include "static.c" 
+#include "static.c"
 
 /* we have no way to implement this AFAICT */
 void __malloc_donate(char *a, char *b) { (void)a; (void)b; }
