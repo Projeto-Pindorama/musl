@@ -404,7 +404,7 @@ weak_alias(__pthread_create, pthread_create);
  * Perhaps for cases where there's code specific for mimalloc,
  * but Chimera folks saved #ifdef's?
  */
-static void mdummy(pthread_t p) { (void)p; }
+static void mdummy(void) { }
 
 weak_alias(mdummy, __malloc_init);
 weak_alias(mdummy, __malloc_tls_teardown);
