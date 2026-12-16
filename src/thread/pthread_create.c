@@ -68,9 +68,6 @@ _Noreturn void __pthread_exit(void *result)
 	}
 
 	__pthread_tsd_run_dtors();
-#ifdef MI_LIBC_BUILD
-	__malloc_tls_teardown(self);
-#endif
 
 	__block_app_sigs(&set);
 
@@ -323,7 +320,7 @@ int __pthread_create(pthread_t *restrict res, const pthread_attr_t *restrict att
 	new->tsd = (void *)tsd;
 	new->locale = &libc.global_locale;
 #ifdef MI_LIBC_BUILD
-	new->malloc_tls = __malloc_tls_default;
+	new->malloc_tls[2] = new;
 #endif
 	if (attr._a_detach) {
 		new->detach_state = DT_DETACHED;

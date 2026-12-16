@@ -9,6 +9,9 @@
 
 static void dummy(void) {}
 weak_alias(dummy, _init);
+#ifdef MI_LIBC_BUILD
+weak_alias(dummy, __malloc_init);
+#endif
 
 extern weak hidden void (*const __init_array_start)(void), (*const __init_array_end)(void);
 
@@ -38,6 +41,9 @@ void __init_libc(char **envp, char *pn)
 
 	__init_tls(aux);
 	__init_ssp((void *)aux[AT_RANDOM]);
+#ifdef MI_LIBC_BUILD
+	__malloc_init();
+#endif
 
 	if (aux[AT_UID]==aux[AT_EUID] && aux[AT_GID]==aux[AT_EGID]
 		&& !aux[AT_SECURE]) return;

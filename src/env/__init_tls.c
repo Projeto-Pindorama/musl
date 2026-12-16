@@ -25,7 +25,7 @@ int __init_tp(void *p)
 	td->sysinfo = __sysinfo;
 	td->next = td->prev = td;
 #ifdef MI_LIBC_BUILD
-	td->malloc_tls = __malloc_tls_default;
+	td->malloc_tls[2] = td;
 #endif
 	return 0;
 }
@@ -156,7 +156,7 @@ static void static_init_tls(size_t *aux)
 
 #ifdef MI_LIBC_BUILD
 	/* Initialize malloc. */
-	__malloc_init(self);
+	__malloc_init();
 #endif
 }
 

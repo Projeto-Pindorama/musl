@@ -1492,9 +1492,6 @@ void __libc_exit_fini()
 			fpaddr(p, dyn[DT_FINI])();
 #endif
 	}
-#ifdef MI_LIBC_BUILD
-	__malloc_tls_teardown(self);
-#endif
 }
 
 void __ldso_atfork(int who)
@@ -1831,7 +1828,7 @@ void __dls3(size_t *sp, size_t *auxv)
 
 #ifdef MI_LIBC_BUILD
 	/* Here we can initialize the allocator */
-	__malloc_init(__pthread_self());
+	__malloc_init();
 #endif
 
 	/* If the main program was already loaded by the kernel,
@@ -2038,12 +2035,15 @@ void __dls3(size_t *sp, size_t *auxv)
 	 * since the TLS images might have contained relocated addresses. */
 	if (initial_tls != builtin_tls) {
 #ifdef MI_LIBC_BUILD
-		void *mtls = __pthread_self()->malloc_tls;
+		void *otls = __pthread_self();
 		pthread_t ns = __copy_tls(initial_tls);
 		if (__init_tp(ns) < 0) {
 			a_crash();
 		}
-		ns->malloc_tls = mtls;
+		ns->tsd = otls->tsd;
+		ns->tsd_used = otls->tsd_used;
+		for (i = 0; i < 3; i++)
+			ns->malloc_tls[i] = otls->malloc_tls[i];
 #else
 		if (__init_tp(__copy_tls(initial_tls)) < 0) {
 			a_crash();
