@@ -398,14 +398,4 @@ fail:
 
 weak_alias(__pthread_exit, pthread_exit);
 weak_alias(__pthread_create, pthread_create);
-
-/*
- * Not quite sure why those were added in the original patches.
- * Perhaps for cases where there's code specific for mimalloc,
- * but Chimera folks saved #ifdef's?
- *
- * static void mdummy(pthread_t p) { (void)p; }
- *
- * weak_alias(mdummy, __malloc_init);
- * weak_alias(mdummy, __malloc_tls_teardown);
- */
+weak_alias(dummy_0, __malloc_init);
