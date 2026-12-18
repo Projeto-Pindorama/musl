@@ -91,6 +91,11 @@ BASE_SRCS := $(filter-out $(TO_BE_REMOVED), $(BASE_SRCS))
 ifeq (mimalloc,$(MALLOC_DIR))
 CPPFLAGS += -DMI_LIBC_BUILD
 MI_DIR ?= $(addprefix $(srcdir)/, src/malloc/$(MALLOC_DIR))
+# Remove any C sources for mimalloc that may
+# have been indexed by gmake before:
+TO_BE_REMOVED = $(wildcard $(MI_DIR)/*.c)
+BASE_SRCS := $(sort $(filter-out $(TO_BE_REMOVED), $(BASE_SRCS)) \
+	     $(addprefix $(MI_DIR)/, cola.c))
 # taks note: apparently we're ignoring completely
 # mimalloc's build system and building it "by hand"?
 # Instead of configuring with CMake, the configuration
@@ -189,17 +194,6 @@ else
 	AS_CMD = $(CC_CMD)
 endif
 
-# Originally, Chimera automatizes the compilation of mimalloc
-# in specific and run a small symbol test on it afterwards.
-# We're not doing this way, at least for now, though it's a
-# good inspiration.
-#
-# ifneq (mallocng,$(MALLOC_DIR))
-# $(EXTRA_OBJ): $(GENH) $(IMPH)
-# 	$(CC) -I$(srcdir)/mimalloc/include $(CFLAGS_ALL) -std=gnu11 -fPIC -O3 -DNDEBUG -fvisibility=hidden -isystem `$(CC) -print-resource-dir`/include -c -o $(EXTRA_OBJ) $(srcdir)/mimalloc/src/mimalloc.c
-# 	sh $(srcdir)/mimalloc-verify-syms.sh $(EXTRA_OBJ)
-# endif
-
 obj/%.o: $(srcdir)/%.s
 	$(AS_CMD)
 
@@ -218,11 +212,11 @@ obj/%.lo: $(srcdir)/%.S
 obj/%.lo: $(srcdir)/%.c $(GENH) $(IMPH)
 	$(CC_CMD)
 
-lib/libc.so: $(LOBJS) $(LDSO_OBJS) $(EXTRA_OBJ)
+lib/libc.so: $(LOBJS) $(LDSO_OBJS)
 	$(CC) $(CFLAGS_ALL) $(LDFLAGS_ALL) -nostdlib -shared \
 	-Wl,-e,_dlstart -o $@ $(LOBJS) $(LDSO_OBJS) $(LIBCC)
 
-lib/libc.a: $(AOBJS) $(EXTRA_OBJ)
+lib/libc.a: $(AOBJS)
 	rm -f $@
 	$(AR) rc $@ $(AOBJS)
 	$(RANLIB) $@
