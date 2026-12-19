@@ -5,6 +5,8 @@
  * posteriorly corrected by Daan Leijen (daanx).
  */
 
+#define _GNU_SOURCE
+
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wunused-function"
 
